@@ -36,7 +36,7 @@ dependencies {
     //Balanceador de carga
     implementation("io.quarkus:quarkus-smallrye-stork")
     //Static List
-    testImplementation("io.smallrye.stork:stork-service-discovery-static-list:3.0.0")
+    implementation("io.smallrye.stork:stork-service-discovery-static-list")
 }
 java {
     sourceCompatibility = JavaVersion.VERSION_25
