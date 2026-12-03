@@ -36,7 +36,16 @@ dependencies {
     //Balanceador de carga
     implementation("io.quarkus:quarkus-smallrye-stork")
     //Static List
-    implementation("io.smallrye.stork:stork-service-discovery-static-list")
+    //implementation("io.smallrye.stork:stork-service-discovery-static-list")
+    implementation("io.smallrye.stork:stork-service-discovery-consul")
+    implementation("io.quarkus:quarkus-jackson")
+    //COMANDOS PARA EJECUTAR LAS INSTANCIAS
+    //java -Dquarkus.http.port=8082 -jar app-books/build/quarkus-app/quarkus-run.jar
+    //comando ejecutar consul:
+    //./consul agent -dev
+
+    //java -Dquarkus.http.port=8081 -jar app-authors/build/quarkus-app/quarkus-run.jar
+    //java -Dquarkus.http.port=8082 -jar app-authors/build/quarkus-app/quarkus-run.jar
 }
 java {
     sourceCompatibility = JavaVersion.VERSION_25

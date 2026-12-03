@@ -11,6 +11,9 @@ import jakarta.enterprise.event.Observes;
 import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+
 @ApplicationScoped
 public class BookLifecycle {
 
@@ -40,7 +43,7 @@ public class BookLifecycle {
                     .setPort(consulPort);
 
             ConsulClient client = ConsulClient.create(vertx, options);
-            String ipAddress = "127.0.0.1";
+            String ipAddress = getLocalIpAddress();
 
             this.serviceID = "%s-%s:%d".formatted(appName, ipAddress, appPort);
 
@@ -74,6 +77,13 @@ public class BookLifecycle {
 
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    private String getLocalIpAddress() throws Exception {
+        try (DatagramSocket socket = new DatagramSocket()) {
+            socket.connect(InetAddress.getByName("8.8.8.8"), 10002);
+            return socket.getLocalAddress().getHostAddress();
         }
     }
 }

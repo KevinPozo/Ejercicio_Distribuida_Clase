@@ -3,6 +3,7 @@ package com.programacion.distribuida.authors;
 import io.quarkus.runtime.ShutdownEvent;
 import io.quarkus.runtime.StartupEvent;
 import io.vertx.core.Vertx;
+import io.vertx.ext.consul.CheckOptions;
 import io.vertx.ext.consul.ConsulClient;
 import io.vertx.ext.consul.ConsulClientOptions;
 import io.vertx.ext.consul.ServiceOptions;
@@ -10,6 +11,9 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
 import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
+
+import java.net.DatagramSocket;
+import java.net.InetAddress;
 
 @ApplicationScoped
 public class AuthorLifecycle {
@@ -40,15 +44,21 @@ public class AuthorLifecycle {
                     .setPort(consulPort);
 
             ConsulClient client = ConsulClient.create(vertx, options);
-            String ipAddress = "127.0.0.1";
+            String ipAddress = getLocalIpAddress();
 
             this.serviceID = "%s-%s:%d".formatted(appName, ipAddress, appPort);
+            var checkURL = "http://%s:%d/ping".formatted(ipAddress,appPort);
+            var checkOptiones = new CheckOptions()
+                    .setHttp(checkURL)
+                    .setInterval("10s")
+                    .setDeregisterAfter("10s");
 
             ServiceOptions serviceOptions = new ServiceOptions()
                     .setName(appName)
                     .setId(serviceID)
                     .setAddress(ipAddress)
-                    .setPort(appPort);
+                    .setPort(appPort)
+                    .setCheckOptions(checkOptiones);
 
             client.registerService(serviceOptions)
                     .onSuccess(it -> System.out.println("Service registered with consul: " + serviceID))
@@ -74,6 +84,13 @@ public class AuthorLifecycle {
 
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    private String getLocalIpAddress() throws Exception {
+        try (DatagramSocket socket = new DatagramSocket()) {
+            socket.connect(InetAddress.getByName("8.8.8.8"), 10002);
+            return socket.getLocalAddress().getHostAddress();
         }
     }
 }
