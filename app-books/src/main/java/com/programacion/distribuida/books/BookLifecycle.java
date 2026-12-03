@@ -3,6 +3,7 @@ package com.programacion.distribuida.books;
 import io.quarkus.runtime.ShutdownEvent;
 import io.quarkus.runtime.StartupEvent;
 import io.vertx.core.Vertx;
+import io.vertx.ext.consul.CheckOptions;
 import io.vertx.ext.consul.ConsulClient;
 import io.vertx.ext.consul.ConsulClientOptions;
 import io.vertx.ext.consul.ServiceOptions;
@@ -47,11 +48,18 @@ public class BookLifecycle {
 
             this.serviceID = "%s-%s:%d".formatted(appName, ipAddress, appPort);
 
+            var checkURL = "http://%s:%d/ping".formatted(ipAddress, appPort);
+            var checkOptions = new CheckOptions()
+                    .setHttp(checkURL)
+                    .setInterval("10s")
+                    .setDeregisterAfter("10s");
+
             ServiceOptions serviceOptions = new ServiceOptions()
                     .setName(appName)
                     .setId(serviceID)
                     .setAddress(ipAddress)
-                    .setPort(appPort);
+                    .setPort(appPort)
+                    .setCheckOptions(checkOptions);
 
             client.registerService(serviceOptions)
                     .onSuccess(it -> System.out.println("Service registered with consul: " + serviceID))
