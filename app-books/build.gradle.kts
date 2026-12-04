@@ -40,7 +40,7 @@ dependencies {
     implementation("io.smallrye.stork:stork-service-discovery-consul")
     implementation("io.quarkus:quarkus-jackson")
     //COMANDOS PARA EJECUTAR LAS INSTANCIAS
-    //java -Dquarkus.http.port=8082 -jar app-books/build/quarkus-app/quarkus-run.jar
+    //java -Dquarkus.http.port=8071 -jar app-books/build/quarkus-app/quarkus-run.jar
     //comando ejecutar consul:
     //./consul agent -dev
 
