@@ -1,11 +1,35 @@
+import org.gradle.kotlin.dsl.implementation
+
 plugins {
-    java
-    id("org.springframework.boot") version "4.2.0"
-    id("io.spring.dependency-management") version "1.1.7"
+    id("java")
+    id("io.quarkus") version "4.0.2"
+    id("io.freefair.lombok") version "9.8.3"
 }
 
-group = "com.example"
-version = "0.0.1-SNAPSHOT"
+group = "com.programacion.distribuida"
+version = "unspecified"
+
+repositories {
+    mavenCentral()
+}
+
+val quarkusVersion = "4.0.2"
+
+dependencies {
+    implementation(enforcedPlatform("io.quarkus.platform:quarkus-bom:$quarkusVersion"))
+    implementation("io.quarkus:quarkus-arc")
+    implementation("io.quarkus:quarkus-rest")
+    implementation("io.quarkus:quarkus-rest-jsonb")
+    implementation("io.quarkus:quarkus-hibernate-orm-panache")
+    implementation("io.quarkus:quarkus-hibernate-orm")
+    implementation("io.quarkus:quarkus-jdbc-postgresql")
+    implementation("io.quarkus:quarkus-rest-client-jsonb")
+    implementation("io.quarkus:quarkus-rest-client")
+    implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
+    implementation("io.quarkus:quarkus-smallrye-stork")
+    implementation("io.smallrye.stork:stork-service-discovery-consul")
+    implementation("io.quarkus:quarkus-jackson")
+}
 
 java {
     toolchain {
@@ -13,21 +37,6 @@ java {
     }
 }
 
-repositories {
-    mavenCentral()
+tasks.test {
+    useJUnitPlatform()
 }
-
-extra["springCloudVersion"] = "2026.0.0"
-
-dependencies {
-    implementation("org.springframework.boot:spring-boot-starter")
-    implementation("org.springframework.boot:spring-boot-starter-actuator")
-    implementation("org.springframework.boot:spring-boot-starter-webmvc")
-    implementation("org.springframework.cloud:spring-cloud-starter-consul-discovery")
-}
-dependencyManagement {
-    imports {
-        mavenBom("org.springframework.cloud:spring-cloud-dependencies:${property("springCloudVersion")}")
-    }
-}
-
