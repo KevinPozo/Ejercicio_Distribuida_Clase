@@ -1,5 +1,7 @@
 package com.programacion.distribuida.authors;
-
+//1) Recompilar aplicacion
+//Generar la imagen
+//Desplegar la app
 import io.quarkus.runtime.ShutdownEvent;
 import io.quarkus.runtime.StartupEvent;
 import io.vertx.core.Vertx;
@@ -14,6 +16,7 @@ import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 import java.net.DatagramSocket;
 import java.net.InetAddress;
+import java.util.List;
 
 @ApplicationScoped
 public class AuthorLifecycle {
@@ -53,11 +56,17 @@ public class AuthorLifecycle {
                     .setInterval("10s")
                     .setDeregisterAfter("10s");
 
+            var tags = List.of(
+                    "traefik.enable=true",
+                    "traefik.http.routers.router-app-authors.rule=PathPrefix(`/authors`)"
+            );
+
             ServiceOptions serviceOptions = new ServiceOptions()
                     .setName(appName)
                     .setId(serviceID)
                     .setAddress(ipAddress)
                     .setPort(appPort)
+                    .setTags(tags)
                     .setCheckOptions(checkOptiones);
 
             client.registerService(serviceOptions)

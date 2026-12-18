@@ -14,6 +14,7 @@ import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 import java.net.DatagramSocket;
 import java.net.InetAddress;
+import java.util.List;
 
 @ApplicationScoped
 public class BookLifecycle {
@@ -54,11 +55,17 @@ public class BookLifecycle {
                     .setInterval("10s")
                     .setDeregisterAfter("10s");
 
+            var tags = List.of(
+                    "traefik.enable=true",
+                    "traefik.http.routers.router-app-books.rule=PathPrefix(`/books`)"
+            );
+
             ServiceOptions serviceOptions = new ServiceOptions()
                     .setName(appName)
                     .setId(serviceID)
                     .setAddress(ipAddress)
                     .setPort(appPort)
+                    .setTags(tags)
                     .setCheckOptions(checkOptions);
 
             client.registerService(serviceOptions)
