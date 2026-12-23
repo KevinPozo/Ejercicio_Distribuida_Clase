@@ -44,7 +44,7 @@ services:
       - "8080:80"
 
   authors:
-    image: app-authors
+    image: kevinferpozo/app-authors
     depends_on:
       books-db-store:
         condition: service_healthy
@@ -63,7 +63,7 @@ services:
      # - "8081:8080"
 
   books:
-    image: app-books
+    image: kevinferpozo/app-books
     depends_on:
       books-db-store:
         condition: service_healthy

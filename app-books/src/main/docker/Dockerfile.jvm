@@ -1,12 +1,18 @@
-# crear la imagen
+#-- compilar proyecto (JDK 25)
+# .\gradlew :app-books:build "-Dorg.gradle.java.home=C:\Program Files\Java\jdk-25"
+#
+#-- crear la imagen
 # docker build -f src/main/docker/Dockerfile.jvm -t app-books .
-
-# listar las imagenes
-# docker image ls
-
-# correr la imagen
-# docker run --rm --name app-books1 app-books
-
+# docker build -f src/main/docker/Dockerfile.jvm -t kevinferpozo/app-books .
+#
+#-- Comandos Docker
+# docker image ls <- listar las imagenes
+# docker run --rm --name app-books1 -p 8080:8080 kevinferpozo/app-books
+#
+#-- Docker Hub
+# docker login
+# docker logout
+# docker push kevinferpozo/app-books
 FROM eclipse-temurin:25.0.5.1_2-jre-resolute
 
 ENV LANGUAJE = "en_US:en"

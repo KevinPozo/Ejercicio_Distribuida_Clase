@@ -1,12 +1,18 @@
-# crear la imagen
+#-- compilar proyecto (JDK 25)
+# .\gradlew :app-authors:build "-Dorg.gradle.java.home=C:\Program Files\Java\jdk-25"
+#
+#-- crear la imagen
 # docker build -f src/main/docker/Dockerfile.jvm -t app-authors .
-
-# listar las imagenes
-# docker image ls
-
-# correr la imagen
-# docker run --rm --name app-authors1 app-authors
-
+# docker build -f src/main/docker/Dockerfile.jvm -t kevinferpozo/app-authors .
+#
+#-- Comandos Docker
+# docker image ls <- listar las imagenes
+# docker run --rm --name app-authors1 -p 8070:8070 kevinferpozo/app-authors
+#
+#-- Docker Hub
+# docker login
+# docker logout
+# docker push kevinferpozo/app-authors
 FROM eclipse-temurin:25.0.5.1_2-jre-alpine
 
 ENV LANGUAJE = "en_US:en"
